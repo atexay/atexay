@@ -1,0 +1,14 @@
+services:
+  weightstock:
+    build: .
+    container_name: weightstock
+    env_file:
+      - .env.example
+    ports:
+      - "8080:8080"
+    volumes:
+      - weightstock-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  weightstock-data:
